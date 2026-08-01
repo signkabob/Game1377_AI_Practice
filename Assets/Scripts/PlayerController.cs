@@ -46,4 +46,22 @@ public class PlayerController : MonoBehaviour
             navMeshAgent.SetDestination(targetPosition);
         }
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            
+        }
+
+        if (collision.gameObject.CompareTag("Key"))
+        {
+
+        }
+
+        if (collision.gameObject.CompareTag("Door"))
+        {
+
+        }
+    }
 }

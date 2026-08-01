@@ -21,13 +21,24 @@ public class EnemyPatroller : MonoBehaviour
     [SerializeField] private float waitTime = 3f;
     [SerializeField] private float startWaitTime;
     [SerializeField] private bool isWaitingAtWaypoint;
-    //[SerializeField] private EnemyDetection enemyDetection;
 
+    [SerializeField] private Transform playerTransform;
+    [SerializeField] private bool HasLineOfSightToPlayer;
+ 
     private void Awake()
     {
         if (agent == null)
         {
             agent = GetComponent<NavMeshAgent>();
+        }
+
+        if (playerTransform == null)
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null)
+            {
+                playerTransform = player.transform;
+            }
         }
     }
 
@@ -42,6 +53,8 @@ public class EnemyPatroller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Detection();
+
         if (currentState == EnemyAIState.Patrolling)
         {
             if (agent.remainingDistance <= agent.stoppingDistance &&
@@ -61,7 +74,7 @@ public class EnemyPatroller : MonoBehaviour
         }
         else if (currentState == EnemyAIState.Chasing)
         {
-            //agent.SetDestination(enemyDetection.GetTargetTransform().position);
+            agent.SetDestination(playerTransform.position);
         }
     }
 
@@ -69,6 +82,30 @@ public class EnemyPatroller : MonoBehaviour
     {
         agent.SetDestination(waypoints[waypointIndex].transform.position);
         waypointIndex = (waypointIndex + 1) % waypoints.Length;
+    }
+
+    private void Detection()
+    {
+        float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
+        bool isPlayerInRange = distanceToPlayer <= detectionRange;
+        if (isPlayerInRange)
+        {
+            Vector3 vectorToPlayerNormalized = playerTransform.position - transform.position.normalized;
+            float angleToPlayer = Vector3.Angle(transform.forward, vectorToPlayerNormalized);
+            bool isPlayerInViewAngle = angleToPlayer <= (viewAngle / 2.0f);
+            Debug.DrawRay(transform.position, vectorToPlayerNormalized * distanceToPlayer);
+
+            if (isPlayerInViewAngle)
+            {
+                HasLineOfSightToPlayer = !Physics.Raycast(transform.position, vectorToPlayerNormalized, distanceToPlayer);
+                SetState(EnemyAIState.Chasing);
+            }
+            else
+            {
+                HasLineOfSightToPlayer = false;
+                SetState(EnemyAIState.Patrolling);
+            }
+        }
     }
 
 
