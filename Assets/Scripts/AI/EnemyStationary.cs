@@ -29,7 +29,7 @@ public class EnemyStationary : MonoBehaviour
 
         if (playerTransform == null)
         {
-            GameObject player = GameObject.FindWithTag("Player");
+            GameObject player = GameObject.Find("Player");
             if (player != null)
             {
                 playerTransform = player.transform;
@@ -74,12 +74,12 @@ public class EnemyStationary : MonoBehaviour
         bool isPlayerInRange = distanceToPlayer <= detectionRange;
         if (isPlayerInRange)
         {
-            Vector3 vectorToPlayerNormalized = playerTransform.position - transform.position.normalized;
+            Vector3 vectorToPlayerNormalized = (playerTransform.position - transform.position).normalized;
             float angleToPlayer = Vector3.Angle(transform.forward, vectorToPlayerNormalized);
             bool isPlayerInViewAngle = angleToPlayer <= (viewAngle / 2.0f);
             Debug.DrawRay(transform.position, vectorToPlayerNormalized * distanceToPlayer);
 
-            if (isPlayerInViewAngle)
+            if (isPlayerInViewAngle && distanceToPlayer > 0.1f)
             {
                 HasLineOfSightToPlayer = !Physics.Raycast(transform.position, vectorToPlayerNormalized, distanceToPlayer);
                 SetState(EnemyAIState.Chasing);

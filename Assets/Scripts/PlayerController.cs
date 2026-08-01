@@ -51,17 +51,17 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            
+            GameManager.Instance.RespawnPlayer();
         }
 
         if (collision.gameObject.CompareTag("Key"))
         {
-
+            GameManager.Instance.ReceiveKey();
         }
 
-        if (collision.gameObject.CompareTag("Door"))
+        if (collision.gameObject.CompareTag("Finish"))
         {
-
+            GameManager.Instance.OpenDoor();
         }
     }
 }
