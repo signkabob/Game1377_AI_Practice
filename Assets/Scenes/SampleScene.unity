@@ -1762,6 +1762,12 @@ MonoBehaviour:
   - {fileID: 1005104092}
   - {fileID: 1024393155}
   - {fileID: 1020369084}
+  agent: {fileID: 0}
+  currentState: 0
+  waypointIndex: 0
+  waitTime: 3
+  startWaitTime: 0
+  isWaitingAtWaypoint: 0
 --- !u!195 &391661205
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3664,6 +3670,12 @@ MonoBehaviour:
   - {fileID: 1891336179}
   - {fileID: 54036915}
   - {fileID: 1442918718}
+  agent: {fileID: 1018559634}
+  currentState: 0
+  waypointIndex: 0
+  waitTime: 3
+  startWaitTime: 0
+  isWaitingAtWaypoint: 0
 --- !u!195 &1018559634
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -5597,6 +5609,63 @@ Transform:
   - {fileID: 1110557759}
   - {fileID: 825550349}
   m_Father: {fileID: 737013585}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1557283231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1557283233}
+  - component: {fileID: 1557283232}
+  m_Layer: 0
+  m_Name: NavMeshLink
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1557283232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557283231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eeb5dc026fdf4b488bc7ae0138ab719, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
+  m_SerializedVersion: 1
+  m_AgentTypeID: 0
+  m_StartPoint: {x: 0, y: 0, z: -2.5}
+  m_EndPoint: {x: 0, y: 0, z: 2.5}
+  m_StartTransform: {fileID: 0}
+  m_EndTransform: {fileID: 0}
+  m_Activated: 1
+  m_Width: 0
+  m_CostModifier: 1
+  m_IsOverridingCost: 0
+  m_Bidirectional: 1
+  m_AutoUpdatePosition: 0
+  m_Area: 0
+--- !u!4 &1557283233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557283231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15, y: 0, z: 2.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1567940295
 GameObject:
@@ -8019,6 +8088,12 @@ MonoBehaviour:
   waypoints:
   - {fileID: 673212945}
   - {fileID: 1645896054}
+  agent: {fileID: 2065463985}
+  currentState: 0
+  waypointIndex: 0
+  waitTime: 3
+  startWaitTime: 0
+  isWaitingAtWaypoint: 0
 --- !u!195 &2065463985
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -8566,3 +8641,4 @@ SceneRoots:
   - {fileID: 1018559637}
   - {fileID: 391661208}
   - {fileID: 1162687122}
+  - {fileID: 1557283233}

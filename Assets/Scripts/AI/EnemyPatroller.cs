@@ -1,10 +1,76 @@
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemyPatroller : MonoBehaviour
 {
+    public enum EnemyAIState
+    {
+        Patrolling,
+        Chasing
+    }
+
     [SerializeField] private float detectionRange = 10f;
     [SerializeField] private float viewAngle = 120f;
     [SerializeField] private GameObject[] waypoints;
+
+    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private EnemyAIState currentState;
+    [SerializeField] private int waypointIndex = 0;
+    [SerializeField] private float waitTime = 3f;
+    [SerializeField] private float startWaitTime;
+    [SerializeField] private bool isWaitingAtWaypoint;
+    //[SerializeField] private EnemyDetection enemyDetection;
+
+    private void Awake()
+    {
+        if (agent == null)
+        {
+            agent = GetComponent<NavMeshAgent>();
+        }
+    }
+
+    public void SetState(EnemyAIState newState)
+    {
+        if (currentState != newState)
+        {
+            currentState = newState;
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (currentState == EnemyAIState.Patrolling)
+        {
+            if (agent.remainingDistance <= agent.stoppingDistance &&
+            (!agent.hasPath || agent.velocity.sqrMagnitude < 0.01f))
+            {
+                if (!isWaitingAtWaypoint)
+                {
+                    startWaitTime = Time.time;
+                    isWaitingAtWaypoint = true;
+                }
+                if (Time.time - startWaitTime > waitTime)
+                {
+                    SetNextWaypoint();
+                    isWaitingAtWaypoint = false;
+                }
+            }
+        }
+        else if (currentState == EnemyAIState.Chasing)
+        {
+            //agent.SetDestination(enemyDetection.GetTargetTransform().position);
+        }
+    }
+
+    private void SetNextWaypoint()
+    {
+        agent.SetDestination(waypoints[waypointIndex].transform.position);
+        waypointIndex = (waypointIndex + 1) % waypoints.Length;
+    }
+
 
     private void OnDrawGizmosSelected()
     {
